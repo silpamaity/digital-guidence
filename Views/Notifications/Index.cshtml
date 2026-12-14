@@ -1,0 +1,12 @@
+@model List<Notification>
+@{ ViewData["Title"] = "Important dates"; }
+<section class="container page-section">
+    <div class="section-heading"><span class="eyebrow">Stay ahead of deadlines</span><h1>Important dates & opportunities</h1><p>Admission windows, scholarships and entrance exam milestones for students.</p></div>
+    <div class="timeline">
+        @foreach (var item in Model)
+        {
+            <article class="timeline-item @(item.DaysLeft <= 7 ? "deadline-soon" : "")"><div class="timeline-date"><span>@item.DeadlineDate.ToString("dd")</span>@item.DeadlineDate.ToString("MMM yyyy")</div><div class="timeline-content"><span class="deadline-date">@item.DaysLeft days left · @item.TargetAudience</span><h2>@item.Title</h2><p>@item.Description</p>@if (item.DaysLeft <= 7) { <span class="badge text-bg-danger">Deadline soon</span> }</div></article>
+        }
+        @if (Model.Count == 0) { <div class="empty-state">No upcoming deadlines right now. Please check back soon.</div> }
+    </div>
+</section>

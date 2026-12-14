@@ -1,0 +1,26 @@
+@model QuizResultViewModel
+@{
+    ViewData["Title"] = "Your quiz result";
+    var bars = new[] {
+        ("Arts", Model.Result.ArtsScore, "arts"),
+        ("Science", Model.Result.ScienceScore, "science"),
+        ("Commerce", Model.Result.CommerceScore, "commerce"),
+        ("Vocational", Model.Result.VocationalScore, "vocational")
+    };
+}
+<section class="container page-section">
+    <div class="section-heading text-center"><span class="eyebrow">Your results are ready</span><h1>Your interests point toward <span class="text-primary">@Model.Result.RecommendedStream</span></h1><p>Use this as a starting point for exploration, not a limit on what you can become.</p></div>
+    <div class="result-card">
+        <h2 class="h4 mb-4">Your stream scores</h2>
+        @foreach (var item in bars)
+        {
+            <div class="score-row"><div class="d-flex justify-content-between"><strong>@item.Item1</strong><span>@item.Item2 / 20</span></div><div class="score-track"><div class="score-fill @item.Item3" data-score="@item.Item2"></div></div></div>
+        }
+        <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-primary" asp-controller="Careers" asp-action="Index" asp-route-stream="@Model.Result.RecommendedStream">Explore matching courses</a><a class="btn btn-outline-primary" asp-controller="Dashboard" asp-action="Index">Go to dashboard</a></div>
+    </div>
+</section>
+<script>
+    document.querySelectorAll(".score-fill").forEach(bar => {
+        requestAnimationFrame(() => bar.style.width = `${Number(bar.dataset.score) * 5}%`);
+    });
+</script>

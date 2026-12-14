@@ -1,0 +1,29 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Your dashboard"; }
+<section class="dashboard-hero">
+    <div class="container"><span class="eyebrow">Your guidance hub</span><h1>Welcome, @Model.Student.Name</h1><p>Your next steps, matched to your interests.</p></div>
+</section>
+<section class="container page-section">
+    <div class="row g-4 mb-5">
+        <div class="col-md-4"><div class="summary-card"><span class="summary-label">Recommended stream</span><strong>@(Model.Student.PreferredStream ?? "Not explored yet")</strong><a asp-controller="Quiz" asp-action="Index">@(Model.Student.PreferredStream is null ? "Take the quiz" : "Retake the quiz") →</a></div></div>
+        <div class="col-md-4"><div class="summary-card"><span class="summary-label">Your current level</span><strong>@(Model.Student.CurrentClass ?? "Add your class")</strong><a asp-controller="Account" asp-action="Profile">Update profile →</a></div></div>
+        <div class="col-md-4"><div class="summary-card"><span class="summary-label">Upcoming deadlines</span><strong>@Model.UpcomingNotifications.Count</strong><a asp-controller="Notifications" asp-action="Index">View important dates →</a></div></div>
+    </div>
+    @if (Model.LatestResult is not null)
+    {
+        <div class="content-card mb-5"><h2 class="h4">Your latest aptitude result</h2><p>You are currently matched with <strong>@Model.LatestResult.RecommendedStream</strong>. <a asp-controller="Quiz" asp-action="Index">View your quiz again</a></p></div>
+    }
+    <div class="row g-5">
+        <div class="col-lg-7"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h3 mb-0">Courses to explore</h2><a asp-controller="Careers" asp-action="Index">All courses →</a></div>
+            @if (Model.MatchingCourses.Count == 0) { <p class="text-muted">Take the quiz for course matches or browse all courses.</p> }
+            @foreach (var course in Model.MatchingCourses) { <article class="compact-card mb-3"><div><span class="tag">@course.Stream</span><h3>@course.CourseName</h3><p>@course.CollegeName · @course.CutOffPercentage% cut-off</p></div><a asp-controller="Careers" asp-action="Index" class="btn btn-outline-primary btn-sm">Career paths</a></article> }
+            <h2 class="h3 mt-5 mb-3">Matching government colleges</h2>
+            @if (Model.MatchingColleges.Count == 0) { <p class="text-muted">Complete your profile to get more tailored college matches.</p> }
+            @foreach (var college in Model.MatchingColleges) { <article class="compact-card mb-3"><div><h3>@college.Name</h3><p>@college.Location · @string.Join(", ", college.Courses.Select(item => item.CourseName).Take(3))</p></div></article> }
+        </div>
+        <div class="col-lg-5"><h2 class="h3 mb-3">Dates to remember</h2>
+            @if (Model.UpcomingNotifications.Count == 0) { <p class="text-muted">No upcoming deadlines match your profile.</p> }
+            @foreach (var item in Model.UpcomingNotifications) { <article class="deadline-card mb-3 @(item.DaysLeft <= 7 ? "deadline-soon" : "")"><span class="deadline-date">@item.DeadlineDate.ToString("dd MMM yyyy") · @item.DaysLeft days left</span><h3>@item.Title</h3><p>@item.Description</p></article> }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Find your way forward";
+}
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">Your future, made clearer</span>
+            <h1>Discover a path that feels <span>right for you.</span></h1>
+            <p>Explore courses, compare government colleges and get guidance shaped around your interests and goals.</p>
+            <div class="d-flex flex-wrap gap-3">
+                <a class="btn btn-light btn-lg" asp-controller="Quiz" asp-action="Index">Take the aptitude quiz <span aria-hidden="true">→</span></a>
+                <a class="btn btn-outline-light btn-lg" asp-controller="Careers" asp-action="Index">Explore courses</a>
+            </div>
+            <div class="hero-note">Free guidance · Built for students · West Bengal focused</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-card"><span class="hero-card-icon">✦</span><p>Your potential</p><strong>has many paths.</strong></div>
+            <span class="float-dot dot-one"></span><span class="float-dot dot-two"></span>
+        </div>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="row g-4 text-center stats-row">
+        <div class="col-4"><div class="stat"><strong data-counter="50">0</strong><span>+ colleges to explore</span></div></div>
+        <div class="col-4"><div class="stat"><strong data-counter="100">0</strong><span>+ courses to discover</span></div></div>
+        <div class="col-4"><div class="stat"><strong data-counter="4">0</strong><span>learning streams</span></div></div>
+    </div>
+</section>
+<section class="container section-space">
+    <div class="section-heading text-center">
+        <span class="eyebrow">A simple place to start</span>
+        <h2>Guidance for every next step</h2>
+        <p>Go from wondering what's possible to making a confident plan.</p>
+    </div>
+    <div class="row g-4 mt-2">
+        <div class="col-md-4"><article class="feature-card lift-card"><span class="feature-icon">✧</span><h3>Know your strengths</h3><p>Answer a short quiz and see whether Arts, Science, Commerce or Vocational paths fit your interests.</p><a asp-controller="Quiz" asp-action="Index">Start the quiz →</a></article></div>
+        <div class="col-md-4"><article class="feature-card lift-card"><span class="feature-icon">⌖</span><h3>Compare colleges</h3><p>Browse government colleges, courses, eligibility and facilities. Find campuses near you.</p><a asp-controller="Colleges" asp-action="Index">Find a college →</a></article></div>
+        <div class="col-md-4"><article class="feature-card lift-card"><span class="feature-icon">↗</span><h3>See where courses lead</h3><p>Connect degrees to careers, government exams and higher study opportunities.</p><a asp-controller="Careers" asp-action="Index">Explore careers →</a></article></div>
+    </div>
+</section>
+<section class="closing-banner container mb-5">
+    <div><span class="eyebrow">One good step at a time</span><h2>Your next chapter starts with a question.</h2></div>
+    <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Create your free profile</a>
+</section>

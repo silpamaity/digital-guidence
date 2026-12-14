@@ -1,0 +1,27 @@
+@model QuizAnswerViewModel
+@{ ViewData["Title"] = "Aptitude & interests quiz"; }
+<section class="container page-section">
+    <div class="section-heading text-center"><span class="eyebrow">Ten questions · One clearer direction</span><h1>Discover what inspires you</h1><p>Choose the answer that feels most like you. There are no wrong answers.</p></div>
+    <div class="quiz-card">
+        <div class="d-flex justify-content-between mb-2"><span id="questionCounter">Question 1 of @Model.Questions.Count</span><span id="questionPercent">0%</span></div>
+        <div class="progress quiz-progress mb-4"><div id="quizProgress" class="progress-bar" role="progressbar" style="width: 0%"></div></div>
+        <form asp-action="Submit" method="post" id="quizForm">
+            @for (var index = 0; index < Model.Questions.Count; index++)
+            {
+                var question = Model.Questions[index];
+                <fieldset class="quiz-question @(index == 0 ? "active" : "")" data-index="@index">
+                    <legend>@question.QuestionText</legend>
+                    <div class="row g-3">
+                        @foreach (var option in question.Options)
+                        {
+                            <div class="col-md-6"><label class="quiz-option"><input type="radio" name="selectedOptionIds" value="@option.OptionID" /><span>@option.OptionText</span></label></div>
+                        }
+                    </div>
+                </fieldset>
+            }
+            <p id="quizError" class="text-danger mt-3" role="alert" hidden>Please choose an answer to continue.</p>
+            <div class="d-flex justify-content-between mt-4"><button id="previousQuestion" class="btn btn-outline-secondary" type="button" disabled>Previous</button><button id="nextQuestion" class="btn btn-primary" type="button">Next question</button><button id="submitQuiz" class="btn btn-primary" type="submit" hidden>See my results</button></div>
+        </form>
+    </div>
+</section>
+@section Scripts { <script src="~/js/quiz.js" asp-append-version="true"></script> }

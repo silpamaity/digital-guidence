@@ -1,0 +1,17 @@
+@model List<Course>
+@{ ViewData["Title"] = "Courses & careers"; }
+<section class="container page-section">
+    <div class="section-heading"><span class="eyebrow">Course-to-career map</span><h1>Explore where a degree can take you</h1><p>Compare course options with career sectors, government exams and further study.</p></div>
+    <form method="get" class="filter-panel row g-3 align-items-end mb-4">
+        <div class="col-md-6"><label class="form-label" for="search">Course name</label><input class="form-control" id="search" name="search" value="@ViewBag.Search" placeholder="e.g. Computer Science" /></div>
+        <div class="col-md-4"><label class="form-label" for="stream">Stream</label><select class="form-select" id="stream" name="stream"><option value="">All streams</option>@foreach (var name in new[] { "Arts", "Science", "Commerce", "Vocational" }) { <option value="@name" selected="@(ViewBag.Stream as string == name)">@name</option> }</select></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Filter</button></div>
+    </form>
+    <div class="row g-4">
+        @foreach (var course in Model)
+        {
+            <div class="col-lg-6"><article class="course-card lift-card h-100"><div class="d-flex justify-content-between gap-3"><div><span class="tag">@course.Stream</span><h2>@course.CourseName</h2></div><span class="cutoff">@course.CutOffPercentage%<small>sample cut-off</small></span></div><p class="text-muted">@course.CollegeName · @course.EligibilityCriteria</p><div class="career-details"><p><strong>Industries</strong><br />@course.Industries</p><p><strong>Government exams</strong><br />@course.GovExams</p><p><strong>Higher studies</strong><br />@course.HigherStudies</p></div></article></div>
+        }
+        @if (Model.Count == 0) { <div class="col-12"><div class="empty-state">No course matched those filters. Try a broader search.</div></div> }
+    </div>
+</section>

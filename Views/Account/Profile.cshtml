@@ -1,0 +1,20 @@
+@model User
+@{ ViewData["Title"] = "Your profile"; }
+<section class="container page-section">
+    <div class="section-heading"><span class="eyebrow">Personalise your guidance</span><h1>Your student profile</h1><p>Tell us a little about your goals so we can make your recommendations more relevant.</p></div>
+    <div class="content-card profile-card">
+        <form asp-action="Profile" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="row g-3">
+                <div class="col-md-6"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" disabled /></div>
+                <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" disabled /></div>
+                <div class="col-md-6"><label asp-for="Age" class="form-label"></label><input asp-for="Age" class="form-control" min="13" max="100" /><span asp-validation-for="Age" class="text-danger"></span></div>
+                <div class="col-md-6"><label asp-for="Gender" class="form-label"></label><select asp-for="Gender" class="form-select"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Other</option></select></div>
+                <div class="col-md-6"><label asp-for="CurrentClass" class="form-label">Current class / level</label><select asp-for="CurrentClass" class="form-select"><option value="">Choose your current level</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Graduate</option></select></div>
+                <div class="col-md-6"><label asp-for="AcademicInterests" class="form-label">Interests or preferred city</label><input asp-for="AcademicInterests" class="form-control" placeholder="e.g. Kolkata, biology, public service" /></div>
+            </div>
+            <button class="btn btn-primary mt-4" type="submit">Save profile</button>
+        </form>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

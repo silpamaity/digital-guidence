@@ -1,0 +1,26 @@
+@model List<College>
+@{ ViewData["Title"] = "Government college directory"; }
+<section class="container page-section">
+    <div class="section-heading"><span class="eyebrow">Find your campus</span><h1>Government college directory</h1><p>Compare courses, indicative cut-offs, eligibility and facilities across Kolkata-area colleges.</p></div>
+    <form method="get" class="filter-panel row g-3 align-items-end mb-3" id="collegeFilters">
+        <div class="col-md-4"><label class="form-label" for="location">City or location</label><input class="form-control" id="location" name="location" value="@ViewBag.Location" placeholder="Kolkata" /></div>
+        <div class="col-md-3"><label class="form-label" for="stream">Stream</label><select class="form-select" id="stream" name="stream"><option value="">All streams</option>@foreach (var name in new[] { "Arts", "Science", "Commerce", "Vocational" }) { <option value="@name" selected="@(ViewBag.Stream as string == name)">@name</option> }</select></div>
+        <div class="col-md-3"><label class="form-label" for="courseName">Course</label><input class="form-control" id="courseName" name="courseName" value="@ViewBag.CourseName" placeholder="Course name" /></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+        <input type="hidden" name="nearMe" value="@(ViewBag.NearMe is true ? "true" : "false")" />
+        @if (ViewBag.NearMe is true) { <input type="hidden" name="latitude" value="@Context.Request.Query["latitude"]" /><input type="hidden" name="longitude" value="@Context.Request.Query["longitude"]" /> }
+    </form>
+    <button class="btn btn-outline-primary mb-4" id="nearMeButton" type="button"><i class="bi bi-geo-alt" aria-hidden="true"></i> Find and sort near me</button>
+    <p id="geoMessage" class="text-muted" role="status"></p>
+    <div class="row g-4">
+        @foreach (var college in Model)
+        {
+            <div class="col-lg-6"><article class="college-card lift-card h-100"><div class="d-flex justify-content-between gap-3"><div><span class="tag tag-green">Government college</span><h2>@college.Name</h2><p class="text-muted">@college.Location</p></div>@if (college.DistanceKm is not null) { <span class="distance">@college.DistanceKm.Value.ToString("0.0") km</span> }</div><p><strong>Facilities:</strong> @college.Facilities</p><h3>Courses</h3>
+                @if (college.Courses.Count == 0) { <p class="text-muted">No course matches this filter.</p> }
+                @foreach (var course in college.Courses) { <div class="course-line"><strong>@course.CourseName</strong> <span>@course.Stream · @course.CutOffPercentage% indicative cut-off</span><small>@course.EligibilityCriteria</small></div> }
+            </article></div>
+        }
+        @if (Model.Count == 0) { <div class="col-12"><div class="empty-state">No colleges matched those filters.</div></div> }
+    </div>
+</section>
+<script src="~/js/colleges.js" asp-append-version="true"></script>
