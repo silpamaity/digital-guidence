@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DigitalGuidance")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a74789439001fe5d315772afb4329c6a48fd8e6")]
 [assembly: System.Reflection.AssemblyProductAttribute("DigitalGuidance")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DigitalGuidance")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

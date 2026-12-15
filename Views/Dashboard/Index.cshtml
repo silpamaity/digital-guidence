@@ -9,6 +9,51 @@
         <div class="col-md-4"><div class="summary-card"><span class="summary-label">Your current level</span><strong>@(Model.Student.CurrentClass ?? "Add your class")</strong><a asp-controller="Account" asp-action="Profile">Update profile →</a></div></div>
         <div class="col-md-4"><div class="summary-card"><span class="summary-label">Upcoming deadlines</span><strong>@Model.UpcomingNotifications.Count</strong><a asp-controller="Notifications" asp-action="Index">View important dates →</a></div></div>
     </div>
+    <section class="voice-assistant mb-5" id="voiceAssistant" aria-labelledby="voiceAssistantTitle">
+        <div class="voice-assistant-heading">
+            <div>
+                <span class="eyebrow">Voice assistant</span>
+                <h2 class="h4 mb-1" id="voiceAssistantTitle">Speak or type your question</h2>
+                <p class="mb-0">Try “open quiz”, “find colleges”, or “show deadlines”.</p>
+            </div>
+            <div class="voice-language-wrap">
+                <label for="voiceLanguage">Language</label>
+                <select id="voiceLanguage" class="form-select form-select-sm" aria-label="Voice recognition language">
+                    <option value="en-IN">English (India)</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="bn-IN">Bengali</option>
+                </select>
+            </div>
+        </div>
+        <div class="voice-input-row">
+            <button class="microphone-button" id="voiceStart" type="button" aria-label="Start voice input" aria-pressed="false">
+                <span class="microphone-icon" aria-hidden="true"><i class="bi bi-mic-fill"></i></span>
+                <span class="microphone-label">Start speaking</span>
+            </button>
+            <div class="voice-transcript-wrap">
+                <div class="voice-status-line">
+                    <span class="voice-status-dot" aria-hidden="true"></span>
+                    <span id="voiceStatus" role="status" aria-live="polite">Ready</span>
+                </div>
+                <label class="visually-hidden" for="voiceTranscript">Voice or typed transcript</label>
+                <textarea id="voiceTranscript" class="form-control" rows="3" maxlength="1000" placeholder="Your spoken words will appear here..."></textarea>
+            </div>
+        </div>
+        <div class="voice-actions">
+            <div class="voice-command-chips" aria-label="Voice command suggestions">
+                <button type="button" class="voice-chip" data-command="open quiz">Open quiz</button>
+                <button type="button" class="voice-chip" data-command="find colleges">Find colleges</button>
+                <button type="button" class="voice-chip" data-command="show courses">Show courses</button>
+                <button type="button" class="voice-chip" data-command="show deadlines">Show deadlines</button>
+                <button type="button" class="voice-chip" data-command="open profile">Open profile</button>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" id="voiceCopy" type="button"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy</button>
+                <button class="btn btn-outline-secondary btn-sm" id="voiceClear" type="button"><i class="bi bi-x-lg" aria-hidden="true"></i> Clear</button>
+            </div>
+        </div>
+        <small class="voice-shortcut">Keyboard shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></small>
+    </section>
     @if (Model.LatestResult is not null)
     {
         <div class="content-card mb-5"><h2 class="h4">Your latest aptitude result</h2><p>You are currently matched with <strong>@Model.LatestResult.RecommendedStream</strong>. <a asp-controller="Quiz" asp-action="Index">View your quiz again</a></p></div>

@@ -1252,11 +1252,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\rudra\\OneDrive\\Desktop\\MyCollageProject\\DigitalGuidancePlatform\\DigitalGuidance\\DigitalGuidance.csproj",
+      "projectUniqueName": "C:\\Users\\rudra\\OneDrive\\Desktop\\AllTemp\\MyCollageProject\\DigitalGuidancePlatform\\DigitalGuidance\\DigitalGuidance.csproj",
       "projectName": "DigitalGuidance",
-      "projectPath": "C:\\Users\\rudra\\OneDrive\\Desktop\\MyCollageProject\\DigitalGuidancePlatform\\DigitalGuidance\\DigitalGuidance.csproj",
+      "projectPath": "C:\\Users\\rudra\\OneDrive\\Desktop\\AllTemp\\MyCollageProject\\DigitalGuidancePlatform\\DigitalGuidance\\DigitalGuidance.csproj",
       "packagesPath": "C:\\Users\\rudra\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\rudra\\OneDrive\\Desktop\\MyCollageProject\\DigitalGuidancePlatform\\DigitalGuidance\\obj\\",
+      "outputPath": "C:\\Users\\rudra\\OneDrive\\Desktop\\AllTemp\\MyCollageProject\\DigitalGuidancePlatform\\DigitalGuidance\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\rudra\\AppData\\Roaming\\NuGet\\NuGet.Config"
